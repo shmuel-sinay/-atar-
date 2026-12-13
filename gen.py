@@ -27,8 +27,12 @@ def V(path):
     except OSError:
         return path
 
-NAV = [("/", "בית"), ("/services/", "שירותים"), ("/players/", "הכשרת נגנים"),
-       ("/roms/", "למפתחים: אטלס רומים"), ("/shop/", "חנות"), ("/contact/", "צור קשר")]
+# Atlas of ROMs (/roms/): paused for now. Set to True and run gen.py to bring it back.
+ROMS_ENABLED = False
+
+NAV = [("/", "בית"), ("/services/", "שירותים"), ("/players/", "הכשרת נגנים")] + \
+      ([("/roms/", "למפתחים: אטלס רומים")] if ROMS_ENABLED else []) + \
+      [("/shop/", "חנות"), ("/contact/", "צור קשר")]
 
 def head(title, desc, path, extra_css=None):
     nav = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == path else "", t) for h, t in NAV)
@@ -120,14 +124,14 @@ CTA_BAND = f'''
 '''
 
 home = head("כשר טק | כל ההתאמות שחלמתם עליהן, במחירי רצפה",
-            "התאמה והכשרה של מכשירים, נגנים ומחשבים לציבור שומר תורה ומצוות: כל התאמה שחלמתם עליה, במחירי רצפה: גם כזו שאצל אחרים יקרה מדי וגם כזו שאף אחד לא עושה. ובנוסף תוכנות, אפליקציות ואתרים. " + PHONE_DISPLAY, "/")
+            "נגן כשר, הכשרת נגני אנדרואיד והתאמת מחשבים לציבור שומר תורה ומצוות: כל התאמה שחלמתם עליה, במחירי רצפה: גם כזו שאצל אחרים יקרה מדי וגם כזו שאף אחד לא עושה. ובנוסף תוכנות, אפליקציות ואתרים. " + PHONE_DISPLAY, "/")
 home += f'''
 <section class="hero"><div class="wrap">
   <div>
     <span class="badge">נגנים · מחשבים · תוכנות · תוספים · עיצוב</span>
     <h1>כל ההתאמות <em>שחלמתם</em> עליהן.<br>במחירי רצפה.</h1>
     <p class="pricebadge">מחירים שאי אפשר להתחרות בהם · גם מה שאף אחד לא עושה</p>
-    <p class="lead">נגני אנדרואיד ומחשבים בדיוק כמו שרציתם: גם התאמות שאצל אחרים יקרות מדי, וגם כאלה שאף אחד לא עושה. בהתאמה מלאה לציבור שומר התורה והמצוות. ובנוסף תוכנות, אפליקציות, אתרים ועיצוב גרפי מקצועי, מהר ובזול.</p>
+    <p class="lead">נגן כשר, נגני אנדרואיד ומחשבים בדיוק כמו שרציתם: גם התאמות שאצל אחרים יקרות מדי, וגם כאלה שאף אחד לא עושה. בהתאמה מלאה לציבור שומר התורה והמצוות. ובנוסף תוכנות, אפליקציות, אתרים ועיצוב גרפי מקצועי, מהר ובזול.</p>
     <div class="cta"><a class="btn primary" href="/contact/">ספרו לנו מה אתם צריכים</a><a class="btn ghost" href="/services/">מה אפשר לעשות</a></div>
   </div>
   <img class="mark" src="/assets/logo.svg" alt="" width="300" height="300">
@@ -299,13 +303,36 @@ LANDINGS = [
   who=["משרדים","מי שעובד במערכות אינטרנטיות כל יום","עסקים ומוסדות"],
   steps=[("מספרים מה מעייף","איזו פעולה חוזרת."),("בונים","מהר ובזול."),("חוסכים זמן","מהיום הראשון.")],
   faq=[("זה בטוח?","כן. התוסף עושה רק את מה שנבנה לעשות, ואתם רואים בדיוק מה.")]),
+ dict(path="/kosher-player/", svc="players", subj="הכשרת נגן", icon="music",
+  title="נגן כשר: נגן אנדרואיד בלי אינטרנט ובלי סרטים | כשר טק",
+  desc="מה זה נגן כשר, ואיך בוחרים? נגן אנדרואיד בלי אינטרנט ובלי סרטים, בשלוש גרסאות: שמור, שמור עם חנות פנימית, או פתוח להתקנה. נגן חדש מהחנות או הכשרה של הנגן שכבר יש לך, במחירי רצפה.",
+  h1="נגן כשר.<br><em>בלי אינטרנט, בלי סרטים.</em>",
+  lead="נגן אנדרואיד כשר הוא נגן שהאינטרנט מוסר מתוך המערכת שלו, ואין בו סרטים. נשארים שיעורים, מוזיקה, הקלטה וכלים שימושיים, בדיוק לפי מה שבחרת. אפשר לקנות נגן כשר מוכן, או להכשיר את הנגן שכבר יש לך.",
+  what=[("האינטרנט מוסר, לא רק נחסם","WiFi ונתונים מוסרים ברמת המערכת, כך שאין דרך פשוטה להחזיר אותם."),
+        ("בלי סרטים","אין נגן וידאו ואין דרך לראות סרטים, גם לא מקבצים."),
+        ("שלוש גרסאות","שמור, שמור עם חנות פנימית של אפליקציות מאושרות, או גרסה פתוחה להתקנה מבחוץ."),
+        ("שיעורים ותכנים","שיעורים, ספרי קודש ותכנים נטענים מראש לפי הבקשה."),
+        ("נגן חדש או נגן שלך","נגני הזמיר מהחנות שלנו מגיעים מוכשרים, ואפשר להכשיר גם נגן שכבר יש לך."),
+        ("מחיר רצפה","הצעה ברורה מראש, גם להכשרה של כמה נגנים זהים.")],
+  who=["בחורי ישיבה","ילדים ונערים","מבוגרים שרוצים נגן פשוט","מוסדות וישיבות שצריכים כמה נגנים זהים"],
+  steps=[("בוחרים","נגן חדש מהחנות, או הנגן שכבר יש לך, וגרסה שמתאימה."),("מכשירים","מסירים את האינטרנט והסרטים ומכניסים את מה שבחרת."),("מקבלים נגן כשר","בדוק ומוכן לשימוש. אפשר לשנות גרסה גם אחר כך.")],
+  faq=[("מה ההבדל בין נגן כשר לנגן רגיל?","בנגן כשר האינטרנט מוסר מתוך המערכת ואין סרטים. בנגן רגיל אפשר בדרך כלל לגלוש ולראות סרטים."),
+       ("אפשר להכשיר נגן שכבר יש לי?","כן, כמעט כל נגן אנדרואיד. מספרים לנו איזה דגם, ונאמר מה אפשר לעשות ובכמה."),
+       ("איזו גרסה מתאימה לי?","הגרסה השמורה מתאימה למי שרוצה רק את הבסיס. החנות הפנימית מוסיפה אפליקציות שנבדקו ואושרו. הגרסה הפתוחה מיועדת לשימוש מתקדם."),
+       ("יש משחקים בנגן?","אנחנו לא תומכים במשחקים ולא מכניסים אותם."),
+       ("אפשר לקנות נגן כשר מוכן?","כן. נגני הזמיר והזמיר פלוס בחנות שלנו מגיעים מוכשרים, בגרסה שבוחרים.")]),
 ]
+import json as _jsonmod
+def _json_dumps(o):
+    return _jsonmod.dumps(o, ensure_ascii=False).replace("</", "<\\/")
 def landing(L):
     p = head(L["title"], L["desc"], L["path"])
     what = "".join('<li><strong>%s</strong><br>%s</li>' % w for w in L["what"])
     who = "".join('<li>%s</li>' % w for w in L["who"])
     steps = "".join('<li><strong>%s</strong><br>%s</li>' % s for s in L["steps"])
     faq = "".join('<details class="faq"><summary>%s</summary><p>%s</p></details>' % f for f in L["faq"])
+    faq += '<script type="application/ld+json">%s</script>' % _json_dumps({"@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L["faq"]]})
     p += f'''<section class="hero lp"><div class="wrap"><div>
   <p class="pricebadge">מחירי רצפה · הצעה ברורה מראש</p>
   <h1>{L["h1"]}</h1><p class="lead">{L["lead"]}</p>
@@ -410,9 +437,9 @@ _core = _core[:_v] + '</div></section>\n' + _levels + '<section class="block"><d
 _core = _core.replace("כל נגן בחנות אפשר להזמין בכל אחת מהגרסאות. בוחרים לפי הצורך, מהשמורה ביותר.", "את הנגן שלך אפשר להכשיר בכל אחת מהגרסאות. בוחרים לפי הצורך, מהשמורה ביותר.")
 _core = _core.replace("כמה שאלות פשוטות, ונמליץ על נגן וגרסה.", "כמה שאלות פשוטות, ונמליץ על הגרסה שמתאימה לך.")
 _core = _core.replace('<div id="quiz" class="quiz" hidden></div>', '<div id="quiz" class="quiz" data-mode="kasher" hidden></div>')
-pl = head("הכשרת נגני אנדרואיד | כשר טק",
-          "הכשרת נגני אנדרואיד מכל הדגמים, במחירי רצפה: חסימה וניהול (MDM), רוט וקושחה ייעודית, בלי אינטרנט ובלי סרטים, בשלוש גרסאות ועם כל מה שתרצה שיהיה בנגן. מה שאף אחד לא עושה.", "/players/")
-pl += '''<section class="pagehead"><div class="wrap"><h1>הכשרת נגני אנדרואיד</h1><p>ההתמחות שלנו, במחיר רצפה: עבודות שאף אחד לא עושה, או שאצל אחרים יקרות מדי. יש לך נגן? נכשיר אותו בדיוק לפי מה שאתה צריך: בלי אינטרנט, בלי סרטים, ורק עם מה שבחרת. כל הדגמים. בסמארטפונים אנחנו לא נוגעים.</p></div></section>
+pl = head("הכשרת נגנים: נגן אנדרואיד כשר בלי אינטרנט | כשר טק",
+          "נגן כשר בדיוק כמו שצריך: הכשרת נגני אנדרואיד מכל הדגמים, במחירי רצפה: חסימה וניהול (MDM), רוט וקושחה ייעודית, בלי אינטרנט ובלי סרטים, בשלוש גרסאות ועם כל מה שתרצה שיהיה בנגן. מה שאף אחד לא עושה.", "/players/")
+pl += '''<section class="pagehead"><div class="wrap"><h1>הכשרת נגני אנדרואיד: נגן כשר בדיוק כמו שצריך</h1><p>ההתמחות שלנו, במחיר רצפה: עבודות שאף אחד לא עושה, או שאצל אחרים יקרות מדי. יש לך נגן? נכשיר אותו בדיוק לפי מה שאתה צריך: בלי אינטרנט, בלי סרטים, ורק עם מה שבחרת. כל הדגמים. בסמארטפונים אנחנו לא נוגעים.</p></div></section>
 <section class="block"><div class="wrap">
 <div class="guard"><strong>בכל נגן שאנחנו מכשירים:</strong> האינטרנט מוסר מתוך המערכת, ואין סרטים. אנחנו לא תומכים במשחקים ולא מכניסים אותם.</div>
 ''' + _core + '''<h2 class="title" style="margin-top:44px">איך זה עובד</h2>
@@ -421,6 +448,7 @@ pl += '''<section class="pagehead"><div class="wrap"><h1>הכשרת נגני א�
 <li><strong>מביאים או שולחים</strong><br>את הנגן אלינו, ומקבלים מחיר ברור מראש.</li>
 <li><strong>מקבלים נגן מוכשר</strong><br>בדוק, מוכן לשימוש, ואפשר לשנות גרסה גם אחר כך.</li>
 </ol>
+<p class="more-svc">מה זה בעצם נגן כשר, ומה ההבדל בין הגרסאות? <a href="/kosher-player/">כל מה שצריך לדעת על נגן כשר ←</a></p>
 <p class="more-svc">אין לך נגן? <a href="/shop/">אפשר לקנות נגן מוכשר מהקו השמור שלנו ←</a></p>
 </div></section>
 '''
@@ -513,7 +541,7 @@ write("/market/admin/", ma)
 
 # ---------- HUB: one private page with a button to every group (not linked from anywhere) ----------
 HUB = [
- ("האתר העסקי (כשר טק)", [("האתר", "/"), ("ניהול האתר ופניות", "/admin/"), ("שירותים", "/services/"), ("חנות", "/shop/"), ("אטלס רומים", "/roms/")]),
+ ("האתר העסקי (כשר טק)", [("האתר", "/"), ("ניהול האתר ופניות", "/admin/"), ("שירותים", "/services/"), ("חנות", "/shop/")] + ([("אטלס רומים", "/roms/")] if ROMS_ENABLED else [])),
  ("הצ'אט של הוועד", [("הצ'אט", "/chat/"), ("כניסת מנהל-על", "/chat/#/dev"), ("ניהול הקהילה", "/chat/#/admin")]),
  ("הפורום מלאכת מחשבת", [("הפורום", "/market/"), ("ניהול הפורום", "/market/admin/"), ("כללי הלוח", "/market/rules/")]),
  ("השרת", [("שולחן עבודה", "/desktop/"), ("ניהול השרת", "/panel/")]),
@@ -656,205 +684,214 @@ k += foot()
 write("/contact/", k)
 
 # ---------- ROMS ATLAS (developer area: Android ROM/firmware documentation) ----------
-import json as _json
+if ROMS_ENABLED:
+    import json as _json
 
-ROM_ORDER = ["m36-plus", "f22-pro-a13", "f22-pro-unlocked-gtr", "qin-f21-pro-gtr",
-             "f21-pro-gapps", "f21-pro-aiv-kosher", "f21-pro-a13-aiv",
-             "f21-pro-los18", "f21-pro-los20", "tiq-m5-stock"]
-DEVICE_META = {
- "m36-plus": {"name": "M36 Plus", "blurb": "רום מקורי, סריקת עומק"},
- "f22-pro-a13": {"name": "Qin F22 Pro", "blurb": "רום מקורי, סריקת עומק"},
- "f21-pro-a13-aiv": {"name": "Qin F21 Pro", "blurb": "AOSP 13 בטא (AIV)"},
- "f21-pro-aiv-kosher": {"name": "Qin F21 Pro", "blurb": "A.I.V, גרסה כשרה"},
- "tiq-m5-stock": {"name": "Tiq M5", "blurb": "רום מקורי"},
- "f21-pro-los18": {"name": "Qin F21 Pro", "blurb": "LineageOS 18.1 (GTR)"},
- "f22-pro-unlocked-gtr": {"name": "Qin F22 Pro", "blurb": "unlocked GTR"},
- "f21-pro-los20": {"name": "Qin F21 Pro", "blurb": "LineageOS 20"},
- "f21-pro-gapps": {"name": "Qin F21 Pro", "blurb": "gapps super, stock+GApps"},
- "qin-f21-pro-gtr": {"name": "Qin F21 Pro", "blurb": "GTR, הרום הראשון שנותח"},
-}
-ROMS_REPO = "https://github.com/shmuel-sinay/ANDROID"
+    ROM_ORDER = ["m36-plus", "f22-pro-a13", "f22-pro-unlocked-gtr", "qin-f21-pro-gtr",
+                 "f21-pro-gapps", "f21-pro-aiv-kosher", "f21-pro-a13-aiv",
+                 "f21-pro-los18", "f21-pro-los20", "tiq-m5-stock"]
+    DEVICE_META = {
+     "m36-plus": {"name": "M36 Plus", "blurb": "רום מקורי, סריקת עומק"},
+     "f22-pro-a13": {"name": "Qin F22 Pro", "blurb": "רום מקורי, סריקת עומק"},
+     "f21-pro-a13-aiv": {"name": "Qin F21 Pro", "blurb": "AOSP 13 בטא (AIV)"},
+     "f21-pro-aiv-kosher": {"name": "Qin F21 Pro", "blurb": "A.I.V, גרסה כשרה"},
+     "tiq-m5-stock": {"name": "Tiq M5", "blurb": "רום מקורי"},
+     "f21-pro-los18": {"name": "Qin F21 Pro", "blurb": "LineageOS 18.1 (GTR)"},
+     "f22-pro-unlocked-gtr": {"name": "Qin F22 Pro", "blurb": "unlocked GTR"},
+     "f21-pro-los20": {"name": "Qin F21 Pro", "blurb": "LineageOS 20"},
+     "f21-pro-gapps": {"name": "Qin F21 Pro", "blurb": "gapps super, stock+GApps"},
+     "qin-f21-pro-gtr": {"name": "Qin F21 Pro", "blurb": "GTR, הרום הראשון שנותח"},
+    }
+    ROMS_REPO = "https://github.com/shmuel-sinay/ANDROID"
 
-# route -> (icon from ICONS, short description, no emoji, no em-dash)
-ROUTE_CARDS = [
- ("remove", "shield", "אילו רכיבים אפשר למחוק בבטחה, ואיך לנטרל תלות בקוד."),
- ("delete", "box", "לכל רכיב: האם מחיקה שלו מפילה את המערכת, ולמה."),
- ("deps", "code", "ניתוח קוד מלא: מה נבדק, ומי משתמש בתוצאה."),
- ("guards", "shield", "מקומות בקוד שזורקים שגיאה כשרכיב חסר."),
- ("apps", "phone", "כל אפליקציה: הרשאות, priv-app, sharedUserId."),
- ("init", "bolt", "אילו שירותים מפעילים זה את זה, ומה קריטי לאתחול."),
- ("native", "code", "גרף התלויות של קוד ה-C וה-C++ המהודר."),
- ("ui", "phone", "כל שורת הגדרות וכל אייקון בשורת הסטטוס, ואיך להסיר."),
- ("knobs", "pen", "כל מתג בכל אפליקציה: להוספה ולהסרה של תכונות."),
- ("overlays", "code", "דוגמאות עבודה אמיתיות של דריסת משאבים ברום."),
- ("coverage", "globe", "כל קובץ ברום עם טביעת אצבע: מה נותח ומה לא."),
-]
+    # route -> (icon from ICONS, short description, no emoji, no em-dash)
+    ROUTE_CARDS = [
+     ("remove", "shield", "אילו רכיבים אפשר למחוק בבטחה, ואיך לנטרל תלות בקוד."),
+     ("delete", "box", "לכל רכיב: האם מחיקה שלו מפילה את המערכת, ולמה."),
+     ("deps", "code", "ניתוח קוד מלא: מה נבדק, ומי משתמש בתוצאה."),
+     ("guards", "shield", "מקומות בקוד שזורקים שגיאה כשרכיב חסר."),
+     ("apps", "phone", "כל אפליקציה: הרשאות, priv-app, sharedUserId."),
+     ("init", "bolt", "אילו שירותים מפעילים זה את זה, ומה קריטי לאתחול."),
+     ("native", "code", "גרף התלויות של קוד ה-C וה-C++ המהודר."),
+     ("ui", "phone", "כל שורת הגדרות וכל אייקון בשורת הסטטוס, ואיך להסיר."),
+     ("knobs", "pen", "כל מתג בכל אפליקציה: להוספה ולהסרה של תכונות."),
+     ("overlays", "code", "דוגמאות עבודה אמיתיות של דריסת משאבים ברום."),
+     ("coverage", "globe", "כל קובץ ברום עם טביעת אצבע: מה נותח ומה לא."),
+    ]
 
-_VARMAP = [("var(--ac2)", "var(--gold)"), ("var(--ac)", "var(--green)"),
-           ("var(--mut)", "var(--ink-soft)"), ("var(--fg)", "var(--ink)"),
-           ("var(--bg2)", "var(--bg)"), ("var(--br)", "var(--line)"),
-           ("var(--card2)", "var(--atlas-card2)"), ("var(--chip)", "var(--atlas-chip)"),
-           ("var(--ok)", "var(--atlas-ok)"), ("var(--warn)", "var(--atlas-warn)"),
-           ("var(--bad)", "var(--atlas-bad)"), ("var(--grad)", "var(--atlas-grad)")]
-_EXTERNAL_RE = re.compile(r'^(https?:)?//|^mailto:|^tel:|^#|^javascript:')
-
-
-def _resolve_href(route, href):
-    if _EXTERNAL_RE.match(href):
-        return None
-    cur_dir = "" if route == "" else (route.rsplit("/", 1)[0] if "/" in route else route)
-    h = href
-    while h.startswith("../"):
-        h = h[3:]
-        cur_dir = ""
-    combined = h if cur_dir == "" else cur_dir + "/" + h
-    if combined.endswith("/index.html"):
-        return combined[:-len("/index.html")]
-    if combined == "index.html":
-        return ""
-    if combined.endswith(".html"):
-        return combined[:-5]
-    return combined
+    _VARMAP = [("var(--ac2)", "var(--gold)"), ("var(--ac)", "var(--green)"),
+               ("var(--mut)", "var(--ink-soft)"), ("var(--fg)", "var(--ink)"),
+               ("var(--bg2)", "var(--bg)"), ("var(--br)", "var(--line)"),
+               ("var(--card2)", "var(--atlas-card2)"), ("var(--chip)", "var(--atlas-chip)"),
+               ("var(--ok)", "var(--atlas-ok)"), ("var(--warn)", "var(--atlas-warn)"),
+               ("var(--bad)", "var(--atlas-bad)"), ("var(--grad)", "var(--atlas-grad)")]
+    _EXTERNAL_RE = re.compile(r'^(https?:)?//|^mailto:|^tel:|^#|^javascript:')
 
 
-def _clean_text(s):
-    """No long em-dash anywhere in atlas text; plain Hebrew punctuation instead."""
-    return s.replace(" — ", ", ").replace("—", ",")
+    def _resolve_href(route, href):
+        if _EXTERNAL_RE.match(href):
+            return None
+        cur_dir = "" if route == "" else (route.rsplit("/", 1)[0] if "/" in route else route)
+        h = href
+        while h.startswith("../"):
+            h = h[3:]
+            cur_dir = ""
+        combined = h if cur_dir == "" else cur_dir + "/" + h
+        if combined.endswith("/index.html"):
+            return combined[:-len("/index.html")]
+        if combined == "index.html":
+            return ""
+        if combined.endswith(".html"):
+            return combined[:-5]
+        return combined
 
 
-def _rewrite_body(body, slug, route):
-    body = _clean_text(body)
-    for a, b in _VARMAP:
-        body = body.replace(a, b)
-    body = body.replace("<h2>", '<h2 class="title">')
-
-    def _sub(m):
-        t = _resolve_href(route, m.group(1))
-        if t is None:
-            return m.group(0)
-        return 'href="/roms/%s/%s"' % (slug, (t + "/") if t else "")
-    return re.sub(r'href="([^"]+)"', _sub, body)
+    def _clean_text(s):
+        """No long em-dash anywhere in atlas text; plain Hebrew punctuation instead."""
+        return s.replace(" — ", ", ").replace("—", ",")
 
 
-def _rom_crumbs(slug, dname, route, routes):
-    items = [("אטלס רומים", "/roms/")]
-    if route == "":
-        items.append((dname, None))
-    else:
-        items.append((dname, "/roms/%s/" % slug))
-        parts, prefix = route.split("/"), ""
-        for i, p in enumerate(parts):
-            prefix = p if not prefix else prefix + "/" + p
-            title = routes.get(prefix, {}).get("title", p)
-            items.append((title, None if i == len(parts) - 1 else "/roms/%s/%s/" % (slug, prefix)))
-    return '<nav class="crumbs">' + " / ".join(
-        '<a href="%s">%s</a>' % (h, html.escape(t)) if h else html.escape(t)
-        for t, h in items) + "</nav>"
+    def _rewrite_body(body, slug, route):
+        body = _clean_text(body)
+        for a, b in _VARMAP:
+            body = body.replace(a, b)
+        body = body.replace("<h2>", '<h2 class="title">')
+
+        def _sub(m):
+            t = _resolve_href(route, m.group(1))
+            if t is None:
+                return m.group(0)
+            return 'href="/roms/%s/%s"' % (slug, (t + "/") if t else "")
+        return re.sub(r'href="([^"]+)"', _sub, body)
 
 
-def _pagehead(h1, sub):
-    return '<section class="pagehead"><div class="wrap"><h1>%s</h1><p>%s</p></div></section>' % (h1, sub)
+    def _rom_crumbs(slug, dname, route, routes):
+        items = [("אטלס רומים", "/roms/")]
+        if route == "":
+            items.append((dname, None))
+        else:
+            items.append((dname, "/roms/%s/" % slug))
+            parts, prefix = route.split("/"), ""
+            for i, p in enumerate(parts):
+                prefix = p if not prefix else prefix + "/" + p
+                title = routes.get(prefix, {}).get("title", p)
+                items.append((title, None if i == len(parts) - 1 else "/roms/%s/%s/" % (slug, prefix)))
+        return '<nav class="crumbs">' + " / ".join(
+            '<a href="%s">%s</a>' % (h, html.escape(t)) if h else html.escape(t)
+            for t, h in items) + "</nav>"
 
 
-def _block(inner):
-    return '<section class="block"><div class="wrap"><div class="atlas">%s</div></div></section>' % inner
+    def _pagehead(h1, sub):
+        return '<section class="pagehead"><div class="wrap"><h1>%s</h1><p>%s</p></div></section>' % (h1, sub)
 
 
-_roms = {}
-for _slug in ROM_ORDER:
-    _p = os.path.join("roms-data", _slug + ".json")
-    if os.path.exists(_p):
-        with open(_p, encoding="utf-8") as _f:
-            _roms[_slug] = _json.load(_f)
-        for _r in _roms[_slug]["routes"].values():
-            _r["title"] = _clean_text(_r["title"])
+    def _block(inner):
+        return '<section class="block"><div class="wrap"><div class="atlas">%s</div></div></section>' % inner
 
-# ---- hub: /roms/ ----
-_devcards = ""
-for _slug in ROM_ORDER:
-    _m = _roms.get(_slug)
-    if not _m:
-        continue
-    _meta = DEVICE_META[_slug]
-    _d = _m["device"]
-    _stat = "אנדרואיד %s, %s אפליקציות, %s בדיקות אתחול" % (
-        html.escape(_d.get("android_version", "")), _d.get("apk_count", 0), _d.get("boot_guard_count", 0))
-    _devcards += card("phone", "%s: %s" % (_meta["name"], _meta["blurb"]), _stat,
-                      link="/roms/%s/" % _slug, price="", as_link=True)
 
-_hub = head("אטלס רומים לאנדרואיד: תיעוד למפתחים | כשר טק",
-            "תיעוד טכני פתוח ל-10 רומים וקושחות לאנדרואיד: שרשרת אתחול ואימות, כל אפליקציה ותלות, "
-            "מה אפשר להסיר בבטחה ומה יפיל את המכשיר ללולאת אתחול.",
-            "/roms/", extra_css="roms/atlas.css")
-_hub += _pagehead("אטלס רומים לאנדרואיד",
-                  "אזור למפתחים: תיעוד טכני פתוח של רומים וקושחות לאנדרואיד. "
-                  "לא שירות או מוצר של כשר טק.")
-_hub += _block(
-    '<p class="lead">לכל רום: מפת מחיצות ושרשרת אתחול, כל אפליקציה והרשאותיה, כל בדיקת "חובה" '
-    'בקוד שעלולה להפיל אתחול, וגרף תלויות של ספריות, HAL ו-SELinux. לכל רכיב, האם ומה אפשר להסיר '
-    'בבטחה. תיעוד תיאורטי מניתוח סטטי, לא נבדק על מכשיר. קוד המקור והכלים: '
-    '<a href="%s">github.com/shmuel-sinay/ANDROID</a>.</p>'
-    '<h2 class="title">המכשירים</h2><div class="grid c3">%s</div>' % (ROMS_REPO, _devcards))
-_hub += foot()
-write("/roms/", _hub)
+    _roms = {}
+    for _slug in ROM_ORDER:
+        _p = os.path.join("roms-data", _slug + ".json")
+        if os.path.exists(_p):
+            with open(_p, encoding="utf-8") as _f:
+                _roms[_slug] = _json.load(_f)
+            for _r in _roms[_slug]["routes"].values():
+                _r["title"] = _clean_text(_r["title"])
 
-# ---- per device: /roms/<slug>/ and every sub-route ----
-_sitemap_extra = []
-for _slug, _m in _roms.items():
-    _meta = DEVICE_META[_slug]
-    _dname = _meta["name"]
-    _d = _m["device"]
-    _routes = _m["routes"]
-
-    # -- device home: built fresh (not from the imported fragment), so no
-    #    emoji and no giant stat boxes ever reach this site --
-    _title = "%s, %s: תיעוד הרום | אטלס רומים | כשר טק" % (_dname, _meta["blurb"])
-    _desc = "תיעוד מלא ל-%s (%s): אנדרואיד %s, %s אפליקציות, %s בדיקות אתחול. שרשרת אתחול, תלויות ומרשמי הסרה." % (
-        _dname, _meta["blurb"], _d.get("android_version", ""), _d.get("apk_count", 0), _d.get("boot_guard_count", 0))
-    _path = "/roms/%s/" % _slug
-    _page = head(_title, _desc, _path, extra_css="roms/atlas.css")
-    _page += _pagehead("%s: %s" % (_dname, _meta["blurb"]),
-                       "תיעוד מלא של הרום: שרשרת אתחול, כל אפליקציה, ומה אפשר להסיר בבטחה.")
-    _statline = ('<p class="statline">%s אפליקציות · %s שירותי init · %s בדיקות אתחול · %s מחיקות מסוכנות</p>'
-                % (_d.get("apk_count", 0), _d.get("init_service_count", "?"),
-                   _d.get("boot_guard_count", 0), _d.get("bootloop_role_count", 0)))
-    _cards = ""
-    for _route, _icon, _desc_txt in ROUTE_CARDS:
-        if _route not in _routes:
+    # ---- hub: /roms/ ----
+    _devcards = ""
+    for _slug in ROM_ORDER:
+        _m = _roms.get(_slug)
+        if not _m:
             continue
-        _rtitle = _routes[_route]["title"]
-        _cards += card(_icon, _rtitle, _desc_txt, link="/roms/%s/%s/" % (_slug, _route), price="", as_link=True)
-    _page += _block(_rom_crumbs(_slug, _dname, "", _routes) + _statline + '<div class="grid c3">%s</div>' % _cards)
-    _page += foot()
-    write(_path, _page)
-    _sitemap_extra.append(_path)
+        _meta = DEVICE_META[_slug]
+        _d = _m["device"]
+        _stat = "אנדרואיד %s, %s אפליקציות, %s בדיקות אתחול" % (
+            html.escape(_d.get("android_version", "")), _d.get("apk_count", 0), _d.get("boot_guard_count", 0))
+        _devcards += card("phone", "%s: %s" % (_meta["name"], _meta["blurb"]), _stat,
+                          link="/roms/%s/" % _slug, price="", as_link=True)
 
-    # -- every other route: pagehead + wrap, reusing the generated body as-is --
-    for _route, _frag in _routes.items():
-        if _route == "":
-            continue
-        _content = _rewrite_body(_frag["body"], _slug, _route)
-        _title = "%s, %s | אטלס רומים | כשר טק" % (_frag["title"], _dname)
-        _desc = "%s. ניתוח טכני של %s (%s), חלק מאטלס הרומים של כשר טק." % (_frag["title"], _dname, _meta["blurb"])
-        _path = "/roms/%s/%s/" % (_slug, _route)
+    _hub = head("אטלס רומים לאנדרואיד: תיעוד למפתחים | כשר טק",
+                "תיעוד טכני פתוח ל-10 רומים וקושחות לאנדרואיד: שרשרת אתחול ואימות, כל אפליקציה ותלות, "
+                "מה אפשר להסיר בבטחה ומה יפיל את המכשיר ללולאת אתחול.",
+                "/roms/", extra_css="roms/atlas.css")
+    _hub += _pagehead("אטלס רומים לאנדרואיד",
+                      "אזור למפתחים: תיעוד טכני פתוח של רומים וקושחות לאנדרואיד. "
+                      "לא שירות או מוצר של כשר טק.")
+    _hub += _block(
+        '<p class="lead">לכל רום: מפת מחיצות ושרשרת אתחול, כל אפליקציה והרשאותיה, כל בדיקת "חובה" '
+        'בקוד שעלולה להפיל אתחול, וגרף תלויות של ספריות, HAL ו-SELinux. לכל רכיב, האם ומה אפשר להסיר '
+        'בבטחה. תיעוד תיאורטי מניתוח סטטי, לא נבדק על מכשיר. קוד המקור והכלים: '
+        '<a href="%s">github.com/shmuel-sinay/ANDROID</a>.</p>'
+        '<h2 class="title">המכשירים</h2><div class="grid c3">%s</div>' % (ROMS_REPO, _devcards))
+    _hub += foot()
+    write("/roms/", _hub)
+
+    # ---- per device: /roms/<slug>/ and every sub-route ----
+    _sitemap_extra = []
+    for _slug, _m in _roms.items():
+        _meta = DEVICE_META[_slug]
+        _dname = _meta["name"]
+        _d = _m["device"]
+        _routes = _m["routes"]
+
+        # -- device home: built fresh (not from the imported fragment), so no
+        #    emoji and no giant stat boxes ever reach this site --
+        _title = "%s, %s: תיעוד הרום | אטלס רומים | כשר טק" % (_dname, _meta["blurb"])
+        _desc = "תיעוד מלא ל-%s (%s): אנדרואיד %s, %s אפליקציות, %s בדיקות אתחול. שרשרת אתחול, תלויות ומרשמי הסרה." % (
+            _dname, _meta["blurb"], _d.get("android_version", ""), _d.get("apk_count", 0), _d.get("boot_guard_count", 0))
+        _path = "/roms/%s/" % _slug
         _page = head(_title, _desc, _path, extra_css="roms/atlas.css")
-        _page += _pagehead(_frag["title"], "%s, %s" % (_dname, _meta["blurb"]))
-        _page += _block(_rom_crumbs(_slug, _dname, _route, _routes) + _content)
+        _page += _pagehead("%s: %s" % (_dname, _meta["blurb"]),
+                           "תיעוד מלא של הרום: שרשרת אתחול, כל אפליקציה, ומה אפשר להסיר בבטחה.")
+        _statline = ('<p class="statline">%s אפליקציות · %s שירותי init · %s בדיקות אתחול · %s מחיקות מסוכנות</p>'
+                    % (_d.get("apk_count", 0), _d.get("init_service_count", "?"),
+                       _d.get("boot_guard_count", 0), _d.get("bootloop_role_count", 0)))
+        _cards = ""
+        for _route, _icon, _desc_txt in ROUTE_CARDS:
+            if _route not in _routes:
+                continue
+            _rtitle = _routes[_route]["title"]
+            _cards += card(_icon, _rtitle, _desc_txt, link="/roms/%s/%s/" % (_slug, _route), price="", as_link=True)
+        _page += _block(_rom_crumbs(_slug, _dname, "", _routes) + _statline + '<div class="grid c3">%s</div>' % _cards)
         _page += foot()
         write(_path, _page)
         _sitemap_extra.append(_path)
 
-# ---------- ROMS sitemap entries ----------
-_sm_path = os.path.join(OUT, "sitemap.xml")
-with open(_sm_path, encoding="utf-8") as _f:
-    _sm = _f.read()
-if "/roms/" not in _sm:
-    _urls = "".join("<url><loc>https://kosher-tek.com%s</loc></url>\n" % p
-                    for p in ["/roms/"] + sorted(_sitemap_extra))
-    _sm = _sm.replace("</urlset>", _urls + "</urlset>")
+        # -- every other route: pagehead + wrap, reusing the generated body as-is --
+        for _route, _frag in _routes.items():
+            if _route == "":
+                continue
+            _content = _rewrite_body(_frag["body"], _slug, _route)
+            _title = "%s, %s | אטלס רומים | כשר טק" % (_frag["title"], _dname)
+            _desc = "%s. ניתוח טכני של %s (%s), חלק מאטלס הרומים של כשר טק." % (_frag["title"], _dname, _meta["blurb"])
+            _path = "/roms/%s/%s/" % (_slug, _route)
+            _page = head(_title, _desc, _path, extra_css="roms/atlas.css")
+            _page += _pagehead(_frag["title"], "%s, %s" % (_dname, _meta["blurb"]))
+            _page += _block(_rom_crumbs(_slug, _dname, _route, _routes) + _content)
+            _page += foot()
+            write(_path, _page)
+            _sitemap_extra.append(_path)
+
+    # ---------- ROMS sitemap entries ----------
+    _sm_path = os.path.join(OUT, "sitemap.xml")
+    with open(_sm_path, encoding="utf-8") as _f:
+        _sm = _f.read()
+    if "/roms/" not in _sm:
+        _urls = "".join("<url><loc>https://kosher-tek.com%s</loc></url>\n" % p
+                        for p in ["/roms/"] + sorted(_sitemap_extra))
+        _sm = _sm.replace("</urlset>", _urls + "</urlset>")
+        with open(_sm_path, "w", encoding="utf-8") as _f:
+            _f.write(_sm)
+    print("roms atlas: %d devices, %d pages" % (len(_roms), len(_sitemap_extra) + 1))
+else:
+    # atlas paused: drop its URLs from the sitemap (pages are not generated)
+    _sm_path = os.path.join(OUT, "sitemap.xml")
+    with open(_sm_path, encoding="utf-8") as _f:
+        _sm = "".join(l for l in _f if "/roms/" not in l)
     with open(_sm_path, "w", encoding="utf-8") as _f:
         _f.write(_sm)
-print("roms atlas: %d devices, %d pages" % (len(_roms), len(_sitemap_extra) + 1))
+    print("roms atlas: paused (ROMS_ENABLED = False)")
 
 # home written into site/index.html (the helper wrote it to site/index.html via "")
 # the admin page is hand-written: refresh its asset versions too
