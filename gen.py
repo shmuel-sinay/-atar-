@@ -384,6 +384,64 @@ PLAYER_EDIT = a
 write("/android/", '''<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הכשרת נגני אנדרואיד | כשר טק</title>
 <link rel="canonical" href="https://kosher-tek.com/players/"><meta http-equiv="refresh" content="0;url=/players/"></head>
 <body><p><a href="/players/">לדף הכשרת נגני אנדרואיד</a></p></body></html>''')
+# ---------- SHOP PRODUCTS: one indexable page per player ----------
+# Prices: fill "price" with a number in shekels (e.g. 450) to show it on the page and to Google.
+# Keep it in step with the price set in the admin panel (/admin/).
+SHOP_PRODUCTS = [
+ dict(slug="zamir", pid="m393", name="הזמיר", price=359, status="order",
+      lead="הנגן הקומפקטי בסדרת הזמיר: נגן אנדרואיד כשר, בלי אינטרנט ובלי סרטים.",
+      specs=["16GB אחסון (או 64GB לפי בקשה)", "3GB זיכרון ומעבד 8 ליבות", "בלי פנס ובלי מצלמה", "בקופסה: אוזניות, כבל וכיסוי מגן"],
+      images=["/assets/products/zamir-set.jpg", "/assets/products/zamir-front.jpg"]),
+ dict(slug="zamir-plus", pid="m36plus", name="הזמיר פלוס", price=469, status="order",
+      lead="הדגם המשודרג בסדרת הזמיר: נגן אנדרואיד כשר עם פנס ומצלמה שאפשר לסגור.",
+      specs=["32GB אחסון", "פנס", "מצלמה (אפשר לסגור)", "כפתור ייעודי בצד המכשיר"],
+      images=["/assets/products/zamir-plus-front.jpg", "/assets/products/zamir-plus-back.jpg"]),
+]
+SHOP_COMMON = ["אנדרואיד, מסך מגע 4 אינץ' וגוף מתכת", "רמקול מובנה ושקע לאוזניות", "Bluetooth ורדיו FM", "הקלטה",
+               "כרטיס זיכרון להרחבה", "סוללה ליותר מ-20 שעות שמיעה", "מגיע מוכשר, בלי אינטרנט ובלי סרטים"]
+_STATUS_TXT = {"in": "במלאי", "out": "אזל מהמלאי", "order": "אפשר להזמין"}
+_AVAIL = {"in": "https://schema.org/InStock", "out": "https://schema.org/OutOfStock", "order": "https://schema.org/BackOrder"}
+
+def _shop_static_cards():
+    out = ""
+    for P in SHOP_PRODUCTS:
+        price = ('<span class="pprice">%s ₪</span>' % P["price"]) if P["price"] else ""
+        out += ('<article class="card product"><div class="pimgwrap"><img class="pimg" src="%s" alt="%s" loading="lazy"></div>'
+                '<div class="ptitle"><h3><a href="/shop/%s/">%s</a></h3>%s</div><p class="plead">%s</p>'
+                '<a class="btn primary pcta" href="/shop/%s/">לפרטים</a></article>') % (
+                P["images"][0], P["name"], P["slug"], P["name"], price, P["lead"], P["slug"])
+    return out
+
+def product_page(P):
+    title = "%s: נגן אנדרואיד כשר%s | כשר טק" % (P["name"], (" ב-%s ₪" % P["price"]) if P["price"] else "")
+    desc = "%s %s. בשלוש גרסאות: שמור, שמור עם חנות פנימית, או פתוחה להתקנה. %s" % (P["lead"], ", ".join(P["specs"][:3]), _STATUS_TXT[P["status"]] + ".")
+    path = "/shop/%s/" % P["slug"]
+    ld = {"@context": "https://schema.org", "@type": "Product", "name": P["name"], "description": P["lead"],
+          "image": [SITE + u for u in P["images"]], "brand": {"@type": "Brand", "name": "כשר טק"},
+          "category": "נגן אנדרואיד כשר", "url": SITE + path}
+    if P["price"]:
+        ld["offers"] = {"@type": "Offer", "price": str(P["price"]), "priceCurrency": "ILS",
+                        "availability": _AVAIL[P["status"]], "url": SITE + path,
+                        "seller": {"@type": "Organization", "name": "כשר טק"}}
+    pg = head(title, desc, path)
+    gal = "".join('<img class="pimg" src="%s" alt="%s" loading="lazy" style="max-width:48%%;margin:4px">' % (u, P["name"]) for u in P["images"])
+    price = ('<p class="pricebadge">%s ₪</p>' % P["price"]) if P["price"] else '<p class="pricebadge">מחיר רצפה, בהצעה ברורה מראש</p>'
+    pg += f'''<section class="pagehead"><div class="wrap"><h1>{P["name"]}: נגן אנדרואיד כשר</h1><p>{P["lead"]}</p></div></section>
+<section class="block"><div class="wrap">
+<div class="grid c2"><div>{gal}</div><div>
+{price}<p><span class="tag">{_STATUS_TXT[P["status"]]}</span></p>
+<h2 class="title">מפרט</h2><ul class="feat">{"".join("<li>%s</li>" % x for x in P["specs"] + SHOP_COMMON)}</ul>
+<div class="cta"><a class="btn primary" href="/contact/?product={P["name"]}">{"להזמנה" if P["status"] == "in" else "עדכנו אותי כשיחזור" if P["status"] == "out" else "לבירור והזמנה"}</a><a class="btn ghost" href="/shop/">לכל הנגנים</a></div>
+</div></div>
+<h2 class="title" style="margin-top:44px">שלוש גרסאות</h2>
+<ul class="feat"><li><strong>שמור</strong><br>אפליקציות בסיס בלבד, בלי שום התקנה.</li><li><strong>שמור עם חנות פנימית</strong><br>הבסיס, ובנוסף חנות פנימית של אפליקציות שנבדקו ואושרו.</li><li><strong>גרסה פתוחה</strong><br>אפשר להתקין אפליקציות גם מבחוץ. עדיין בלי אינטרנט ובלי סרטים.</li></ul>
+<p class="more-svc"><a href="/kosher-player/">מה זה נגן כשר ←</a></p>
+</div></section>
+<script type="application/ld+json">{_json_dumps(ld)}</script>
+'''
+    pg += CTA_BAND + foot()
+    write(path, pg)
+
 # ---------- SHOP ----------
 sh = head("חנות נגנים | כשר טק: נגני אנדרואיד מוכשרים",
           "הקו השמור: נגני אנדרואיד מוכשרים בלי אינטרנט ובלי סרטים, בשלוש גרסאות. סדרת הזמיר: הזמיר והזמיר פלוס עם פנס ומצלמה. אנדרואיד, מסך מגע 4 אינץ', Bluetooth ורדיו. מגיעים מוכנים, בלי אינטרנט.", "/shop/")
@@ -409,7 +467,7 @@ sh += '''<section class="pagehead"><div class="wrap"><h1>הקו השמור</h1><
 <p class="sub">דוגמאות למה שאפשר להכניס. כל דבר נבדק אצלנו על הנגן עצמו לפני שהוא נכנס.</p>
 <div class="grid c3 catgrid" id="catalog"></div>
 <h2 class="title" style="margin-top:44px">הנגנים</h2>
-<div class="grid c2" id="products"></div>
+<div class="grid c2" id="products">''' + _shop_static_cards() + '''</div>
 <h2 class="title" style="margin-top:44px">השוואה בין הנגנים</h2>
 <div class="cmp">
 <div class="cmp-both"><h3>בשני הנגנים</h3><ul>
@@ -426,6 +484,7 @@ sh += '''<section class="pagehead"><div class="wrap"><h1>הקו השמור</h1><
 '''
 sh += foot()
 write("/shop/", sh)
+for _P in SHOP_PRODUCTS: product_page(_P)
 
 # ---------- PLAYER KASHERING (a player the customer already has) ----------
 _i = sh.index('<div class="intro2">'); _j = sh.index('<h2 class="title" style="margin-top:44px">הנגנים</h2>')
