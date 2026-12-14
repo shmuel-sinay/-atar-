@@ -83,7 +83,9 @@ SITE = "https://kosher-tek.com"
 ORG_JSONLD = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"כשר טק","alternateName":["Kosher Tek","kosher-tek","קושר טק","כשר-טק"],
 "url":"%s/","logo":"%s/assets/logo-512.png","image":"%s/assets/og.png","telephone":"+972-55-440-7560","email":"%s",
 "description":"כל ההתאמות שחלמתם עליהן למכשירים, נגנים ומחשבים, לציבור שומר תורה ומצוות: גם מה שיקר מדי אצל אחרים וגם מה שאף אחד לא עושה. הכול במחירי רצפה.",
-"areaServed":"IL","priceRange":"₪","knowsAbout":["פיתוח אפליקציות אנדרואיד","תוכנות למחשב","MDM","רוט","קושחה","סינון מכשירים","עיצוב גרפי"]}</script>
+"areaServed":"IL","priceRange":"₪",
+"disambiguatingDescription":"כשר טק של kosher-tek.com: מתמחים בהכשרת נגני אנדרואיד ובנגני סדרת הזמיר, וגם במחשבים, תוכנות ואתרים. לא מוכרים סמארטפונים ולא מתקינים מערכות סינון לסמארטפונים.",
+"knowsAbout":["נגן כשר","הכשרת נגני אנדרואיד","פיתוח אפליקציות אנדרואיד","תוכנות למחשב","MDM","רוט","קושחה","סינון מכשירים","עיצוב גרפי"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"כשר טק","alternateName":["Kosher Tek","kosher-tek","קושר טק","כשר-טק"],"url":"%s/"}</script>
 """ % (SITE, SITE, SITE, EMAIL, SITE)
 
