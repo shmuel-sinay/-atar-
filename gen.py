@@ -388,19 +388,19 @@ write("/android/", '''<!doctype html><html lang="he" dir="rtl"><head><meta chars
 # Prices: fill "price" with a number in shekels (e.g. 450) to show it on the page and to Google.
 # Keep it in step with the price set in the admin panel (/admin/).
 SHOP_PRODUCTS = [
- dict(slug="zamir", pid="m393", name="הזמיר", price=None, status="out",
+ dict(slug="zamir", pid="m393", name="הזמיר", price=359, status="order",
       lead="הנגן הקומפקטי בסדרת הזמיר: נגן אנדרואיד כשר, בלי אינטרנט ובלי סרטים.",
       specs=["16GB אחסון (או 64GB לפי בקשה)", "3GB זיכרון ומעבד 8 ליבות", "בלי פנס ובלי מצלמה", "בקופסה: אוזניות, כבל וכיסוי מגן"],
       images=["/assets/products/zamir-set.jpg", "/assets/products/zamir-front.jpg"]),
- dict(slug="zamir-plus", pid="m36plus", name="הזמיר פלוס", price=None, status="order",
+ dict(slug="zamir-plus", pid="m36plus", name="הזמיר פלוס", price=469, status="order",
       lead="הדגם המשודרג בסדרת הזמיר: נגן אנדרואיד כשר עם פנס ומצלמה שאפשר לסגור.",
       specs=["32GB אחסון", "פנס", "מצלמה (אפשר לסגור)", "כפתור ייעודי בצד המכשיר"],
       images=["/assets/products/zamir-plus-front.jpg", "/assets/products/zamir-plus-back.jpg"]),
 ]
 SHOP_COMMON = ["אנדרואיד, מסך מגע 4 אינץ' וגוף מתכת", "רמקול מובנה ושקע לאוזניות", "Bluetooth ורדיו FM", "הקלטה",
                "כרטיס זיכרון להרחבה", "סוללה ליותר מ-20 שעות שמיעה", "מגיע מוכשר, בלי אינטרנט ובלי סרטים"]
-_STATUS_TXT = {"in": "במלאי", "out": "אזל מהמלאי", "order": "בהזמנה מיוחדת"}
-_AVAIL = {"in": "https://schema.org/InStock", "out": "https://schema.org/OutOfStock", "order": "https://schema.org/PreOrder"}
+_STATUS_TXT = {"in": "במלאי", "out": "אזל מהמלאי", "order": "אפשר להזמין"}
+_AVAIL = {"in": "https://schema.org/InStock", "out": "https://schema.org/OutOfStock", "order": "https://schema.org/BackOrder"}
 
 def _shop_static_cards():
     out = ""

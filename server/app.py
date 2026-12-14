@@ -34,17 +34,19 @@ DEFAULT = {
     "products": [
         {"id": "m393", "name": "הזמיר",
          "desc": "הנגן הקומפקטי בסדרת הזמיר.\n16GB אחסון (או 64GB לפי בקשה)\n3GB זיכרון ומעבד 8 ליבות\nבלי פנס ובלי מצלמה\nבקופסה: אוזניות, כבל וכיסוי מגן",
-         "price": "", "status": "out", "image": "/assets/products/zamir-set.jpg",
+         "price": "359 ₪", "status": "order", "image": "/assets/products/zamir-set.jpg",
          "gallery": ["/assets/products/zamir-set.jpg", "/assets/products/zamir-front.jpg"], "tiers": True, "visible": True},
         {"id": "m36plus", "name": "הזמיר פלוס",
          "desc": "הדגם המשודרג בסדרת הזמיר.\n32GB אחסון\nפנס\nמצלמה (אפשר לסגור)\nכפתור ייעודי בצד המכשיר",
-         "price": "", "status": "order", "image": "/assets/products/zamir-plus-front.jpg",
+         "price": "469 ₪", "status": "order", "image": "/assets/products/zamir-plus-front.jpg",
          "gallery": ["/assets/products/zamir-plus-front.jpg", "/assets/products/zamir-plus-back.jpg"], "tiers": True, "visible": True},
         {"id": "other", "name": "דגמים נוספים", "desc": "יש דגמים נוספים בהזמנה מיוחדת. אפשר לברר זמינות ומחיר.",
          "price": "לפי דגם", "status": "order", "image": "", "visible": True},
     ],
 }
-CATALOG = 7  # bump to roll new default products into an existing data file
+# one-time overrides applied when an older data file is upgraded to this catalog version
+CATALOG_FORCE = {8: {"m393": {"price": "359 ₪", "status": "order"}, "m36plus": {"price": "469 ₪", "status": "order"}}}
+CATALOG = 8  # bump to roll new default products into an existing data file
 
 def secret():
     os.makedirs(DIR, exist_ok=True)
@@ -74,6 +76,9 @@ def load_data():
             if p["id"] in old:
                 q["status"] = old[p["id"]].get("status", q["status"])
                 q["price"] = old[p["id"]].get("price") or q["price"]
+            for ver, force in CATALOG_FORCE.items():
+                if d.get("catalog", 0) < ver <= CATALOG and p["id"] in force:
+                    q.update(force[p["id"]])
             fresh.append(q)
         ids = {p["id"] for p in fresh}
         d["products"] = fresh + [p for p in d["products"] if p.get("id") not in ids]
