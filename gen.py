@@ -424,7 +424,13 @@ def product_page(P):
     if P["price"]:
         ld["offers"] = {"@type": "Offer", "price": str(P["price"]), "priceCurrency": "ILS",
                         "availability": _AVAIL[P["status"]], "url": SITE + path,
-                        "seller": {"@type": "Organization", "name": "כשר טק"}}
+                        "seller": {"@type": "Organization", "name": "כשר טק"},
+                        # no shipping (pickup only); returns within 7 days
+                        "shippingDetails": {"@type": "OfferShippingDetails", "doesNotShip": True,
+                                            "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "IL"}},
+                        "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "IL",
+                                                    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                                                    "merchantReturnDays": 7, "returnMethod": "https://schema.org/ReturnInStore"}}
     pg = head(title, desc, path)
     gal = "".join('<img class="pimg" src="%s" alt="%s" loading="lazy" style="max-width:48%%;margin:4px">' % (u, P["name"]) for u in P["images"])
     price = ('<p class="pricebadge">%s ₪</p>' % P["price"]) if P["price"] else '<p class="pricebadge">מחיר רצפה, בהצעה ברורה מראש</p>'
