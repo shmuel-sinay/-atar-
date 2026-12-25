@@ -236,8 +236,8 @@ LANDINGS = [
        ("העיצוב מתאים לציבור?","כן. כל עיצוב נעשה בהתאמה מלאה לציבור שומר התורה והמצוות."),
        ("אפשר עבודה דחופה?","ברוב המקרים כן. ספרו לנו מתי צריך, ונאמר מיד אם זה אפשרי.")]),
  dict(path="/computers/", svc="computers", subj="אחר", icon="win",
-  title="מחשב כשר בלי אינטרנט והתאמת מחשבים | כשר טק",
-  desc="מחשב כשר: הסרת האינטרנט מהמחשב ברמת התוכנה וברמת החומרה, התאמת מחשבים לבית, לעסק ולמוסד, והתקנת Windows ו-Office נקייה. במחירי רצפה.",
+  title="מחשב כשר בלי אינטרנט: מחשב נייד ומחשב נייח | כשר טק",
+  desc="מחשב כשר בלי אינטרנט, נייד או נייח: מסירים את האינטרנט מהמחשב שלך בתוכנה, בחומרה או בשתיהן, ומתקינים Windows, Office והתוכנות שצריך. לבית, לעסק ולמוסד, בהצעה ברורה מראש.",
   h1="מחשב כשר <em>בלי אינטרנט</em>,<br>בדיוק כמו שצריך.",
   lead="התאמת מחשבים לבית, לעסק ולמוסד: מחשב שעובד מצוין לכל מה שצריך, בלי אינטרנט בכלל. בתוכנה, בחומרה, או בשתיהן.",
   what=[("הסרה ברמת התוכנה","מערכת שאין בה רכיבי רשת. אין דרך פשוטה להחזיר אותם."),
@@ -250,7 +250,30 @@ LANDINGS = [
   steps=[("מספרים על המחשב","איזה מחשב, ומה הוא צריך לעשות."),("בוחרים רמה","תוכנה, חומרה או שתיהן. נמליץ על מה שמתאים."),("מקבלים מחשב מוכן","נקי, עובד ובלי אינטרנט.")],
   faq=[("אפשר בכל זאת להדפיס ולסרוק?","כן. מדפסות וסורקים מוגדרים לעבודה בלי אינטרנט."),
        ("מה ההבדל בין תוכנה לחומרה?","בתוכנה מסירים את רכיבי הרשת מהמערכת. בחומרה מנתקים את הרכיב עצמו, וזו הרמה החזקה ביותר."),
-       ("איך מעדכנים תוכנות בלי אינטרנט?","דרך דיסק און קי, או שמביאים אלינו לעדכון.")]),
+       ("איך מעדכנים תוכנות בלי אינטרנט?","דרך דיסק און קי, או שמביאים אלינו לעדכון."),
+       ("אפשר להפוך מחשב שכבר יש לי למחשב כשר?","כן. מספרים לנו איזה מחשב ומה צריך לעשות בו, ומקבלים הצעה ברורה מראש."),
+       ("זה מתאים גם למחשב נייד?","כן, גם לנייד וגם לנייח. ההבדל הוא בעיקר בדרך שבה מסירים את רכיבי הרשת, והיא תלויה בדגם."),
+       ("מה ההבדל בין מחשב כשר למחשב עם סינון?","במחשב עם סינון האינטרנט קיים, ותוכנה מחליטה מה נפתח. במחשב כשר אצלנו אין אינטרנט בכלל."),
+       ("אפשר לעבוד עם Word ו-Excel?","כן. Office מותקן ועובד בלי אינטרנט."),
+       ("כמה זה עולה?","תלוי במחשב, ברמת ההסרה ובתוכנות שצריך. נותנים הצעה ברורה מראש, בלי התחייבות.")],
+  extra='''<section class="block"><div class="wrap">
+<h2 class="title">מחשב כשר: תוכנה, חומרה או שתיהן?</h2>
+<p class="sub">אלו שתי הדרכים להוציא את האינטרנט מהמחשב. אפשר לבחור אחת, או לשלב.</p>
+<table class="cmp-diff"><thead><tr><th></th><th>הסרה בתוכנה</th><th>הסרה בחומרה</th></tr></thead><tbody>
+<tr><td>מה עושים</td><td>מסירים את רכיבי הרשת מתוך המערכת</td><td>מנתקים פיזית את כרטיס הרשת וה-WiFi</td></tr>
+<tr><td>כמה זה חזק</td><td>אין דרך פשוטה להחזיר</td><td>הרמה החזקה ביותר</td></tr>
+<tr><td>פותחים את המחשב?</td><td>לא</td><td>כן</td></tr>
+</tbody></table>
+</div></section>
+<section class="block alt"><div class="wrap">
+<h2 class="title">מחשב נייד כשר ומחשב נייח כשר</h2>
+<div class="grid c2">
+<article class="card"><h3>מחשב נייד</h3><p>בניידים רבים כרטיס ה-WiFi הוא רכיב נפרד שאפשר להוציא, ובחלק מהדגמים הוא מולחם ללוח. לכן בודקים קודם את הדגם, ואז אומרים מה הדרך שמתאימה לו.</p></article>
+<article class="card"><h3>מחשב נייח</h3><p>בנייח יש בדרך כלל חיבור לכבל רשת, ולפעמים גם WiFi. מטפלים בשניהם, כדי שלא יישאר חיבור פתוח.</p></article>
+</div>
+<p class="more-svc">צריך תוכנה מסוימת במחשב בלי אינטרנט? <a href="/pc-software/">השגה והתקנה של תוכנות ←</a></p>
+</div></section>
+'''),
  dict(path="/pc-software/", svc="pcsoft", subj="אחר", icon="box",
   title="השגה והתקנה של תוכנות מחשב | כשר טק",
   desc="צריך תוכנה מסוימת ולא יודע מאיפה להביא או איך להתקין? איתור, התקנה והגדרה מלאה, גם למחשב בלי אינטרנט. במחירי רצפה.",
@@ -335,14 +358,16 @@ def landing(L):
     faq = "".join('<details class="faq"><summary>%s</summary><p>%s</p></details>' % f for f in L["faq"])
     faq += '<script type="application/ld+json">%s</script>' % _json_dumps({"@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in L["faq"]]})
+    price = L.get("price") or f'<p><span class="price" data-svc="{L["svc"]}">במחיר רצפה</span></p>'
+    cta = L.get("cta") or f'<a class="btn primary" href="/contact/?subject={L["subj"]}">לקבלת הצעה</a><a class="btn ghost" href="/services/">לכל השירותים</a>'
     p += f'''<section class="hero lp"><div class="wrap"><div>
   <p class="pricebadge">מחירי רצפה · הצעה ברורה מראש</p>
   <h1>{L["h1"]}</h1><p class="lead">{L["lead"]}</p>
-  <p><span class="price" data-svc="{L["svc"]}">במחיר רצפה</span></p>
-  <div class="cta"><a class="btn primary" href="/contact/?subject={L["subj"]}">לקבלת הצעה</a><a class="btn ghost" href="/services/">לכל השירותים</a></div>
+  {price}
+  <div class="cta">{cta}</div>
 </div><div class="ico lpico">{ICONS[L["icon"]]}</div></div></section>
 <section class="block"><div class="wrap"><h2 class="title">מה מקבלים</h2><ul class="feat">{what}</ul></div></section>
-<section class="block alt"><div class="wrap"><h2 class="title">למי זה מתאים</h2><ul class="feat">{who}</ul></div></section>
+{L.get("extra", "")}<section class="block alt"><div class="wrap"><h2 class="title">למי זה מתאים</h2><ul class="feat">{who}</ul></div></section>
 <section class="block"><div class="wrap"><h2 class="title">איך זה עובד</h2><ol class="steps">{steps}</ol></div></section>
 <section class="block alt"><div class="wrap"><h2 class="title">שאלות נפוצות</h2>{faq}</div></section>
 '''
@@ -443,12 +468,43 @@ def product_page(P):
 </div></div>
 <h2 class="title" style="margin-top:44px">שלוש גרסאות</h2>
 <ul class="feat"><li><strong>שמור</strong><br>אפליקציות בסיס בלבד, בלי שום התקנה.</li><li><strong>שמור עם חנות פנימית</strong><br>הבסיס, ובנוסף חנות פנימית של אפליקציות שנבדקו ואושרו.</li><li><strong>גרסה פתוחה</strong><br>אפשר להתקין אפליקציות גם מבחוץ. עדיין בלי אינטרנט ובלי סרטים.</li></ul>
-<p class="more-svc"><a href="/kosher-player/">מה זה נגן כשר ←</a></p>
+<p class="more-svc"><a href="/kosher-player/">מה זה נגן כשר ←</a>{' · <a href="/kosher-player-camera/">נגן כשר עם מצלמה ←</a>' if P["slug"] == "zamir-plus" else ""}</p>
 </div></section>
 <script type="application/ld+json">{_json_dumps(ld)}</script>
 '''
     pg += CTA_BAND + foot()
     write(path, pg)
+
+# ---------- KOSHER PLAYER WITH CAMERA (landing page around the Zamir Plus) ----------
+_plus = next(P for P in SHOP_PRODUCTS if P["slug"] == "zamir-plus")
+landing(dict(path="/kosher-player-camera/", svc="players", subj="הכשרת נגן", icon="music",
+  title="נגן כשר עם מצלמה, בלי אינטרנט ובלי סרטים | כשר טק",
+  desc="נגן כשר עם מצלמה: הזמיר פלוס, נגן אנדרואיד עם מסך מגע, מצלמה ופנס, בלי אינטרנט ובלי סרטים. אפשר להזמין גם עם מצלמה סגורה.",
+  h1="נגן כשר עם מצלמה.<br><em>בלי אינטרנט, בלי סרטים.</em>",
+  lead="הזמיר פלוס הוא נגן אנדרואיד כשר עם מצלמה ופנס. האינטרנט מוסר מתוך המערכת, ומי שלא רוצה מצלמה יכול לבקש שתהיה סגורה.",
+  price='<p><span class="price">הזמיר פלוס: %s ₪</span></p>' % _plus["price"],
+  cta='<a class="btn primary" href="/shop/zamir-plus/">לפרטים על הזמיר פלוס</a><a class="btn ghost" href="/shop/">לכל הנגנים</a>',
+  what=[("מצלמה לבחירתך","פתוחה, או סגורה לפי הבקשה."),("פנס","מובנה בנגן."),
+        ("בלי אינטרנט","מוסר ברמת המערכת, לא רק חסום."),("בלי סרטים ובלי משחקים","זה הבסיס בכל הנגנים שלנו."),
+        ("מסך מגע 4 אינץ\'","גוף מתכת, רמקול מובנה ושקע לאוזניות."),("32GB אחסון","ואפשר להוסיף כרטיס זיכרון.")],
+  extra='''<section class="block"><div class="wrap">
+<h2 class="title">עם מצלמה או בלי?</h2>
+<p class="sub">בסדרת הזמיר יש שני נגנים כשרים. זה ההבדל ביניהם:</p>
+<table class="cmp-diff"><thead><tr><th></th><th><a href="/shop/zamir/" style="color:inherit">הזמיר</a></th><th><a href="/shop/zamir-plus/" style="color:inherit">הזמיר פלוס</a></th></tr></thead><tbody>
+<tr><td>מצלמה</td><td>לא</td><td>כן (אפשר לסגור)</td></tr>
+<tr><td>פנס</td><td>לא</td><td>כן</td></tr>
+<tr><td>אחסון</td><td>16GB (או 64GB לפי בקשה)</td><td>32GB</td></tr>
+<tr><td>מחיר</td><td>%s ₪</td><td>%s ₪</td></tr>
+</tbody></table>
+</div></section>
+''' % (SHOP_PRODUCTS[0]["price"], _plus["price"]),
+  who=["מי שרוצה נגן כשר וגם לצלם","מי שצריך פנס זמין","מי שרוצה את הדגם המשודרג, גם עם מצלמה סגורה"],
+  steps=[("בוחרים גרסה","שמור, שמור עם חנות פנימית, או גרסה פתוחה."),("מחליטים על המצלמה","פתוחה או סגורה."),("מתאמים הזמנה","התשלום אינו באתר. מתאמים הכול ישירות.")],
+  faq=[("יש נגן כשר עם מצלמה?","כן. הזמיר פלוס הוא נגן אנדרואיד כשר עם מצלמה, בלי אינטרנט ובלי סרטים."),
+       ("אפשר לסגור את המצלמה?","כן. מבקשים את זה בהזמנה."),
+       ("יש בנגן משחקים?","אנחנו לא תומכים במשחקים ולא מכניסים אותם."),
+       ("יש לי כבר נגן עם מצלמה. אפשר להכשיר אותו?","כמעט כל נגן אנדרואיד אפשר להכשיר, ולבחור אם המצלמה תישאר או תיחסם. מספרים לנו איזה דגם, ונאמר מה אפשר."),
+       ("כמה עולה נגן כשר עם מצלמה?","הזמיר פלוס עולה %s ₪." % _plus["price"])]))
 
 # ---------- SHOP ----------
 sh = head("חנות נגנים | כשר טק: נגני אנדרואיד מוכשרים",
@@ -516,6 +572,7 @@ pl += '''<section class="pagehead"><div class="wrap"><h1>הכשרת נגני א�
 <li><strong>מקבלים נגן מוכשר</strong><br>בדוק, מוכן לשימוש, ואפשר לשנות גרסה גם אחר כך.</li>
 </ol>
 <p class="more-svc">מה זה בעצם נגן כשר, ומה ההבדל בין הגרסאות? <a href="/kosher-player/">כל מה שצריך לדעת על נגן כשר ←</a></p>
+<p class="more-svc">צריך גם מצלמה? <a href="/kosher-player-camera/">נגן כשר עם מצלמה ←</a></p>
 <p class="more-svc">אין לך נגן? <a href="/shop/">אפשר לקנות נגן מוכשר מהקו השמור שלנו ←</a></p>
 </div></section>
 '''
